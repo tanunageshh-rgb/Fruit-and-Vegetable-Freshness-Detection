@@ -1,160 +1,302 @@
-# AgriFreshNET Fruit and Vegetable Freshness Classifier
+# AgriFreshNET – Live Fruit and Vegetable Freshness Detection System
 
-A local Flask application that runs the selected PyTorch ResNet18 model on the CPU.
+## 1. Project Overview
 
-## Model used
+AgriFreshNET is a deep learning-based web application developed to identify fruits and vegetables and classify their freshness conditions using a live camera.
 
-The supplied Milestone 2 notebook selected **ResNet18 Partial Fine-Tuning** using validation Macro F1. Its validation comparison reported accuracy `0.986780` and Macro F1 `0.986733`. These are validation results from the notebook, not independent test results and not a guarantee of real-world performance.
+The system uses a trained ResNet18 deep learning model developed with PyTorch and integrated into a Flask web application.
 
-The notebook has 24 dataset classes. The application uses the exact class labels exported in `milestone2_class_mapping.json`.
+Users can open the website, enable their device camera, and show a fruit or vegetable to the camera. The captured image is processed by the trained model, which predicts the corresponding produce category and freshness condition.
 
-## 1. Export the two required model files from Google Colab
+The application displays the prediction and its confidence score through a user-friendly web interface.
 
-Run all notebook cells through the final export cell. Then run this additional cell:
+The project is designed as an educational prototype demonstrating how deep learning models can be deployed in a practical web-based application.
 
-```python
-from google.colab import files
-from pathlib import Path
+## 2. Project Objectives
 
-required = [
-    Path("best_resnet_partial_finetuning.pth"),
-    Path("milestone2_class_mapping.json")
-]
+The main objectives of this project are:
 
-for path in required:
-    if not path.exists():
-        raise FileNotFoundError(f"Missing export file: {path}")
-    print(path.name, path.stat().st_size, "bytes")
+- To develop a deep learning model for fruit and vegetable freshness classification.
+- To integrate the trained ResNet18 model into a Flask web application.
+- To implement live camera functionality for capturing produce images.
+- To classify supported fruits and vegetables into their dataset freshness categories.
+- To display prediction results and confidence scores.
+- To demonstrate the deployment of a trained deep learning model outside the original Jupyter Notebook environment.
+- To evaluate the application through practical testing.
 
-files.download(str(required[0]))
-files.download(str(required[1]))
+## 3. Dataset Description
+
+The project uses the AgriFreshNET Freshness and Shelf-Life dataset.
+
+The dataset contains eight produce categories:
+
+| No. | Produce category | Type |
+|---|---|---|
+| 1 | Banana | Fruit |
+| 2 | Bitter melon | Vegetable |
+| 3 | Cucumber | Vegetable |
+| 4 | Orange | Fruit |
+| 5 | Papaya | Fruit |
+| 6 | Tomato | Fruit |
+| 7 | Eggplant (Aubergine) | Vegetable |
+| 8 | Pineapple | Fruit |
+
+The exported class mapping contains 24 dataset classes representing freshness categories for the supported produce.
+
+The application uses the exact class labels exported from the Milestone 2 notebook.
+
+## 4. Deep Learning Model
+
+### Selected Model: ResNet18 Partial Fine-Tuning
+
+The project uses ResNet18 with partial fine-tuning.
+
+The model was selected based on its validation Macro F1 performance during the Milestone 2 model comparison.
+
+**Recorded validation performance:**
+
+- Validation Accuracy: 0.986780
+- Validation Macro F1: 0.986733
+
+These values represent validation performance from the notebook. They should not be interpreted as independent real-world testing accuracy.
+
+### Model Export Files
+
+The trained model and class mapping are:
+
+- `best_resnet_partial_finetuning.pth`
+- `milestone2_class_mapping.json`
+
+Both files are required for the application to load the model and produce predictions.
+
+## 5. Main Application Features
+
+### Live Camera Detection
+
+The website provides a live camera interface that allows users to show supported fruits and vegetables to their device camera.
+
+The captured camera image is sent to the Flask backend for prediction.
+
+### Freshness Classification
+
+The trained model predicts a freshness-related class from the 24 classes represented in the dataset.
+
+### Prediction Confidence
+
+The application displays the model's confidence score alongside the predicted class.
+
+The confidence score represents the model's output probability and is not a guarantee of prediction correctness.
+
+### Web-Based Interface
+
+The application provides a browser-based interface developed using Flask, HTML, CSS and JavaScript.
+
+### Local CPU Inference
+
+The trained PyTorch model runs locally on the computer's CPU without requiring an online prediction service.
+
+## 6. Application Screenshots
+
+The following section demonstrates the live camera application.
+
+Replace the image filenames below with your actual screenshots.
+
+### 6.1 Website Homepage
+
+![AgriFreshNET Homepage](screenshots/homepage.png)
+
+### 6.2 Live Camera Interface
+
+![Live Camera Interface](screenshots/live_camera.png)
+
+### 6.3 Fresh Produce Prediction
+
+![Fresh Produce Prediction](screenshots/fresh_prediction.png)
+
+### 6.4 Rotten Produce Prediction
+
+![Rotten Produce Prediction](screenshots/rotten_prediction.png)
+
+## 7. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| PyTorch | Deep learning framework |
+| Torchvision | Image preprocessing and model utilities |
+| ResNet18 | Image classification model |
+| Flask | Web application backend |
+| HTML | Web page structure |
+| CSS | Website styling |
+| JavaScript | Browser camera functionality and interactions |
+| Pillow | Image processing |
+
+## 8. Application Architecture
+
+The application follows this workflow:
+
+1. The user opens the AgriFreshNET website in a browser.
+2. The user allows camera permission.
+3. The browser accesses the device camera.
+4. A camera frame is captured and sent to the Flask backend.
+5. The Flask application processes the incoming image.
+6. The inference module loads and uses the trained ResNet18 model.
+7. The model predicts one of the supported dataset classes.
+8. The application returns the predicted class and confidence score.
+9. The website displays the result to the user.
+
+**Application workflow:**
+
+Browser camera → JavaScript camera capture → Flask application → Inference module → ResNet18 model → Prediction result → Browser display.
+
+## 9. Project Structure
+
+The project is organised as follows:
+
+```text
+Fruit_Freshness_Detection/
+│
+├── app.py
+├── inference.py
+├── requirements.txt
+├── README.md
+│
+├── artifacts/
+│   ├── best_resnet_partial_finetuning.pth
+│   └── milestone2_class_mapping.json
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── style.css
+│   └── script.js
+│
+└── screenshots/
+    ├── homepage.png
+    ├── live_camera.png
+    ├── fresh_prediction.png
+    └── rotten_prediction.png
 ```
 
-Move the two downloaded files into this project's `artifacts/` folder. Their names must be exactly:
+The filenames and structure should match the actual files in the submitted repository.
 
-- `artifacts/best_resnet_partial_finetuning.pth`
-- `artifacts/milestone2_class_mapping.json`
+## 10. Model Files and Google Drive
 
-Do not rename the class labels or change their order.
+The trained PyTorch model and class mapping file are stored in Google Drive because the model checkpoint is too large for a normal GitHub browser upload.
 
-## 2. Create a Python environment
+**Download the required model files here:**
 
-macOS:
+[Download AgriFreshNET Model Files](https://drive.google.com/drive/folders/1ug2whnbf0MwJ94XHmeKER74mI6-2GwpJ?usp=sharing)
+
+Download both files and place them inside the `artifacts/` folder.
+
+The required filenames are:
+
+1. `best_resnet_partial_finetuning.pth`
+2. `milestone2_class_mapping.json`
+
+Both files must be present before running the application.
+
+## 11. Installation and Setup
+
+### Step 1: Clone the GitHub repository
 
 ```bash
-cd Fruit_Freshness_Detection_Milestone3
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd YOUR_PROJECT_FOLDER
+```
+
+### Step 2: Create a virtual environment
+
+For macOS:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+### Step 3: Install the required packages
+
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If PyTorch installation fails on your Mac, follow the official PyTorch installation selector for macOS, install `torch` and `torchvision`, then run `pip install Flask Pillow`.
+### Step 4: Download the model files
 
-## 3. Run the application
+Download both files from the Google Drive link in Section 10.
+
+Place them inside the `artifacts/` folder.
+
+### Step 5: Start the Flask application
 
 ```bash
-python app.py
+python3 app.py
 ```
 
-Open this address in your browser:
+### Step 6: Open the website
 
-```text
+Open your browser and visit:
+
 http://127.0.0.1:5000
-```
 
-Choose a JPG, JPEG, PNG, WEBP or BMP image and click **Analyse freshness**.
+Allow camera access when the browser requests permission.
 
-Press `Control+C` in Terminal to stop the server.
+The live camera interface can then be used to capture and classify supported fruits and vegetables.
 
-## 4. Application design
+To stop the application, press `Control + C` in the VS Code terminal.
 
-Browser upload -> Flask route (`app.py`) -> inference module (`inference.py`) -> ResNet18 model and exported checkpoint -> prediction and confidence returned to the browser.
+## 12. Testing and Evaluation
 
-- `app.py`: upload validation, Flask route, result rendering and error messages.
-- `inference.py`: checkpoint loading, image preprocessing and PyTorch CPU inference.
-- `templates/index.html`: upload form and prediction result.
-- `static/style.css`: page styling and responsive layout.
-- `artifacts/`: selected checkpoint and class mapping.
+The application should be evaluated through the following tests as part of Milestone 3.
 
-## 5. Testing evidence to collect for Milestone 3
+### 12.1 Notebook-to-Application Parity Testing
 
-### A. Parity check (three images)
+Three identical images should be tested using the original notebook and the deployed web application.
 
-Use three images from the held-out validation or test data. For each image, calculate the complete probability vector in the notebook and in the application using the same checkpoint and preprocessing. Compare the probability for every class, or at minimum the predicted class and its probability. Record the maximum absolute probability difference and show agreement to 2–3 decimal places.
+The predicted classes and probabilities should be compared using the same trained checkpoint, class mapping and image preprocessing.
 
-The application and notebook must both use:
-- RGB conversion;
-- `Resize((224, 224))`;
-- `ToTensor()`;
-- ImageNet mean `[0.485, 0.456, 0.406]`;
-- ImageNet standard deviation `[0.229, 0.224, 0.225]`;
-- `softmax(logits, dim=1)`.
+### 12.2 Unseen Image Testing
 
-Do not claim parity until you have run and recorded the comparison.
+At least three images that were not included in the model's training, validation or testing data should be used to evaluate its behaviour on independent images.
 
-### B. Three unseen inputs
+The predicted classes and confidence scores should be recorded.
 
-Choose at least three images that were not in AgriFreshNET and were not used for training, validation or testing. Record the source/description, predicted class and confidence. These are qualitative examples, not verified accuracy measurements unless you also know the true labels.
+### 12.3 Invalid Input Testing
 
-### C. Invalid input
+The application should be tested with invalid or unsupported inputs to verify that appropriate error messages are displayed.
 
-Try uploading a PDF or TXT file. Capture the visible unsupported-file message. Also test an empty submission if possible. The app should display a message rather than crash.
+### 12.4 CPU Inference Time
 
-### D. CPU prediction time
+The model's prediction time should be measured on the local computer CPU.
 
-The result page reports the model forward-pass time in milliseconds after a warm-up pass. Record your Mac model, Python/PyTorch version, and the displayed time. For a more stable measurement, repeat a single image prediction five times and report the mean. State clearly that the time is for your laptop CPU.
+The actual testing results, screenshots and measurements should be documented in the Milestone 3 report.
 
-### E. Screenshots
+## 13. Limitations
 
-Capture:
-1. The upload page before selecting an image.
-2. A successful prediction showing the uploaded image, predicted class and confidence.
-3. An invalid-file error message.
-4. Your parity-check table or terminal output.
+AgriFreshNET is an educational image-classification prototype.
 
-## 6. Suggested parity table
+The model can classify images into the 24 classes represented in its training data. It is not a general-purpose object detector and does not recognise every possible fruit, vegetable or object.
 
-| Image | Notebook predicted class | App predicted class | Notebook probability | App probability | Match |
-|---|---|---|---:|---:|---|
-| parity_1.jpg | Fill after testing | Fill after testing | Fill | Fill | Fill |
-| parity_2.jpg | Fill after testing | Fill after testing | Fill | Fill | Fill |
-| parity_3.jpg | Fill after testing | Fill after testing | Fill | Fill | Fill |
+Unsupported objects may still receive one of the known class predictions.
 
-Do not fill this table with invented results.
+Prediction confidence does not guarantee correctness. Results may be affected by lighting conditions, camera angle, image quality, background and differences between training images and real-world produce.
 
-## 7. Limitations
+The application must not be used to determine whether food is safe to eat.
 
-This is an educational image-classification prototype. It predicts one of the dataset's 24 labels. Confidence is a model probability, not a calibrated measure of certainty. It cannot determine food safety, detect all forms of spoilage, or guarantee that produce is safe to eat. Results may be affected by lighting, camera angle, image quality, produce variety and domain differences between the dataset and real-world images.
+## 14. Future Improvements
 
-## 8. GitHub
+Possible future improvements include:
 
-Before pushing:
-- Keep the `.pth` checkpoint out of Git if it is large or you do not have permission to redistribute the dataset-derived model.
-- If you keep the checkpoint outside GitHub, explain in this README how the marker can obtain it or reproduce the export.
-- Do not upload the full AgriFreshNET dataset.
-- Include your source code, README, requirements file and screenshots.
-- Add your own measured test results and screenshots before submitting.
+- Expanding the dataset with additional fruit and vegetable categories.
+- Improving performance on real-world camera images.
+- Adding more robust handling of unsupported objects.
+- Improving the user interface and prediction display.
+- Evaluating the model on a larger independent dataset.
 
-  
-## Model Files
+## 15. Conclusion
 
-The trained model and class mapping are stored in Google Drive.
+AgriFreshNET demonstrates the deployment of a deep learning-based fruit and vegetable freshness classification model into a live camera web application.
 
-[Download Project Artifacts](https://drive.google.com/drive/folders/1ug2whnbf0MwJ94XHmeKER74mI6-2GwpJ?usp=sharing)
-
-Download both files and place them inside the `artifacts` folder before running the application.
-
-
-Typical Git commands:
-
-```bash
-git init
-git add app.py inference.py templates static requirements.txt README.md .gitignore
-git commit -m "Build Flask fruit freshness classification application"
-git branch -M main
-git remote add origin YOUR_GITHUB_REPOSITORY_URL
-git push -u origin main
-```
-
-Replace `YOUR_GITHUB_REPOSITORY_URL` with the URL of your own GitHub repository.
+By integrating a ResNet18 model with PyTorch and Flask, the project provides an interactive
