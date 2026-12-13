@@ -136,6 +136,16 @@ Before pushing:
 - Include your source code, README, requirements file and screenshots.
 - Add your own measured test results and screenshots before submitting.
 
+  
+## Model Files
+
+The trained model and class mapping are stored in Google Drive.
+
+[Download Project Artifacts](https://drive.google.com/drive/folders/1ug2whnbf0MwJ94XHmeKER74mI6-2GwpJ?usp=sharing)
+
+Download both files and place them inside the `artifacts` folder before running the application.
+
+
 Typical Git commands:
 
 ```bash
