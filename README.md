@@ -119,7 +119,9 @@ g)
 
 ### 6.4 Fresh Produce Prediction 2
 
-![Rotten Produce Prediction](<img width="504" height="328" alt="image" src="https://github.com/user-attachments/assets/dc002352-2aed-4d24-bfdf-a2a6e2f8b5ee" />
+![Rotten Produce Prediction](![Image 16-12-26 at 12 16 AM](https://github.com/user-attachments/assets/f0e254d7-d1e0-4696-b736-9f53ad96e791)
+
+
 )
 
 ## 7. Technologies Used
