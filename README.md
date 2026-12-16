@@ -113,7 +113,8 @@ g)
 
 ### 6.3 Fresh Produce Prediction 1
 
-![Fresh Produce Prediction](<img width="483" height="302" alt="image" src="https://github.com/user-attachments/assets/409c7be7-6d4f-4685-b434-b3f814d90db3" />
+![Fresh Produce Prediction](<img width="2940" height="1912" alt="Image 16-12-26 at 12 02 AM" src="https://github.com/user-attachments/assets/7859beef-4f1d-4411-89f7-012ccfdf3fff" />
+
 )
 
 ### 6.4 Fresh Produce Prediction 2
