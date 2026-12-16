@@ -103,19 +103,23 @@ Replace the image filenames below with your actual screenshots.
 
 ### 6.1 Website Homepage
 
-![AgriFreshNET Homepage](screenshots/homepage.png)
+![AgriFreshNET Homepage](<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 52 44 AM" src="https://github.com/user-attachments/assets/a4e14983-688f-45ef-a98e-92b2e9bb70c6" />
+g)
 
 ### 6.2 Live Camera Interface
 
-![Live Camera Interface](screenshots/live_camera.png)
+![Live Camera Interface](<img width="504" height="317" alt="image" src="https://github.com/user-attachments/assets/abc13fb2-bf75-4fc5-962a-d3a9f24e3bee" />
+)
 
-### 6.3 Fresh Produce Prediction
+### 6.3 Fresh Produce Prediction 1
 
-![Fresh Produce Prediction](screenshots/fresh_prediction.png)
+![Fresh Produce Prediction](<img width="483" height="302" alt="image" src="https://github.com/user-attachments/assets/409c7be7-6d4f-4685-b434-b3f814d90db3" />
+)
 
-### 6.4 Rotten Produce Prediction
+### 6.4 Fresh Produce Prediction 2
 
-![Rotten Produce Prediction](screenshots/rotten_prediction.png)
+![Rotten Produce Prediction](<img width="504" height="328" alt="image" src="https://github.com/user-attachments/assets/dc002352-2aed-4d24-bfdf-a2a6e2f8b5ee" />
+)
 
 ## 7. Technologies Used
 
